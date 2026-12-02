@@ -53,6 +53,16 @@ export default function RootLayout({
             var hour = new Date().getHours();
             document.documentElement.dataset.theme =
               mode === "dark" || (mode === "auto" && (hour >= 19 || hour < 7)) ? "dark" : "light";
+            // Toggle hero background based on theme
+            function updateHeroBg() {
+              var darkBg = document.getElementById("dark-bg");
+              if (darkBg) {
+                darkBg.style.display = document.documentElement.dataset.theme === "dark" ? "block" : "none";
+              }
+            }
+            updateHeroBg();
+            // Listen for theme changes
+            window.addEventListener("balitrusted-theme-change", updateHeroBg);
           } catch (_) { document.documentElement.dataset.theme = "light"; }`}
         </Script>
         {googleSiteVerification ? (

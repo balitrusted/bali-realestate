@@ -967,3 +967,22 @@ html {
     #a7f3d0 10px
   );
 }
+
+/* Dark theme text colors for homepage hero */
+html[data-theme="dark"] .text-gray-900 {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .text-gray-600 {
+  color: #d1d5db !important;
+}
+
+/* Dark theme buttons for hero section */
+html[data-theme="dark"] section.relative [class*="border-gray-300"] {
+  border-color: #4b5563 !important;
+  background-color: transparent !important;
+}
+
+html[data-theme="dark"] section.relative [class*="border-gray-300"]:hover {
+  background-color: #19221f !important;
+}
