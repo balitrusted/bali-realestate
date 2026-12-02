@@ -1,3 +1,5 @@
+"use client";
+
 import Script from "next/script";
 
 const COUNTER_ID = process.env.NEXT_PUBLIC_COUNTER_ID;
