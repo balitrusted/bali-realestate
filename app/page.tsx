@@ -85,8 +85,16 @@ export default async function Home() {
               "linear-gradient(165deg, rgba(250,250,248,0.98) 0%, rgba(236,243,236,0.95) 40%, rgba(245,248,242,0.98) 100%)",
           }}
         />
+        {/* Dark theme background */}
         <div
-          className="absolute inset-0 z-0 opacity-[0.04]"
+          className="absolute inset-0 z-0 hidden dark:block"
+          style={{
+            background:
+              "linear-gradient(165deg, rgba(17,24,39,0.98) 0%, rgba(31,41,55,0.95) 40%, rgba(20,25,32,0.98) 100%)",
+          }}
+        />
+        <div
+          className="absolute inset-0 z-0 opacity-[0.04] dark:opacity-[0.08]"
           style={{
             backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0L60 30L30 60L0 30z' fill='none' stroke='%231a1a1a' stroke-width='0.5'/%3E%3C/svg%3E")`,
           }}
@@ -94,10 +102,10 @@ export default async function Home() {
         {/* Optional: hero image - light overlay for future use. For now gradient only. */}
         <div className="relative z-10 container mx-auto px-4 py-8 md:py-12">
           <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-[2rem] md:text-[2.5rem] font-bold text-gray-900 mb-4 leading-[1.15]">
+            <h1 className="text-[2rem] md:text-[2.5rem] font-bold text-gray-900 dark:text-white mb-4 leading-[1.15]">
               Villas, land and business for long-term rental and investment in Ubud and other areas of Bali.
             </h1>
-            <p className="text-base text-gray-600 mb-6">
+            <p className="text-base text-gray-600 dark:text-gray-300 mb-6">
               Bridging the gap between you and Bali owners.
             </p>
             <div className="flex flex-wrap gap-3 justify-center">
@@ -109,19 +117,19 @@ export default async function Home() {
               </Link>
               <Link
                 href="/request"
-                className="px-5 py-2.5 border border-gray-300 text-gray-900 rounded-md hover:bg-gray-50 transition-colors font-medium"
+                className="px-5 py-2.5 border border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white rounded-md hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors font-medium"
               >
                 List a property
               </Link>
               <Link
                 href="/guides"
-                className="px-5 py-2.5 border border-gray-300 text-gray-900 rounded-md hover:bg-gray-50 transition-colors font-medium"
+                className="px-5 py-2.5 border border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white rounded-md hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors font-medium"
               >
                 Read our guides
               </Link>
               <Link
                 href="/qa"
-                className="px-5 py-2.5 border border-gray-300 text-gray-900 rounded-md hover:bg-gray-50 transition-colors font-medium"
+                className="px-5 py-2.5 border border-gray-300 dark:border-gray-600 text-gray-900 dark:text-white rounded-md hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors font-medium"
               >
                 Ask a question
               </Link>
