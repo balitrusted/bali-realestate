@@ -31,7 +31,7 @@ export const blogPosts: BlogPost[] = [
 <p>Many Ubud villas are designed to connect indoor and outdoor spaces.</p>
 <p>A terrace overlooking the fields, a private swimming pool or an outdoor dining area can become an important part of everyday life.</p>
 <p>For long-term tenants, these features can be just as important as the number of bedrooms or the size of the interior.</p>
-<p><a href="/guides/ubud/ubud-villas-for-rent">See available villas for rent in Ubud</a></p>
+<p><a href="/properties/rent/ubud">See available villas for rent in Ubud</a></p>
 <h2>What Does a Rice Field View Actually Look Like?</h2>
 <p>Not all rice field views are the same. The term can describe several different types of properties.</p>
 <h3>Direct Views Over Open Rice Fields</h3>
@@ -48,7 +48,7 @@ export const blogPosts: BlogPost[] = [
 <p>For example, the swimming pool or terrace may face the fields, while the bedrooms overlook neighbouring houses or gardens.</p>
 <p>This is not necessarily a disadvantage, but it is important to understand exactly what you are renting.</p>
 <p>When viewing a property, check the view from the main living areas, bedrooms and outdoor spaces rather than judging it from one photograph.</p>
-<p><a href="/guides/ubud/ubud-nature-view-villas">Explore nature-view villas in Ubud</a></p>
+<p><a href="/properties/rent/ubud">Explore nature-view villas in Ubud</a></p>
 <h2>Best Areas Around Ubud for Rice Field View Villas</h2>
 <p>Rice fields are spread across many villages surrounding Ubud. Some locations offer a combination of green surroundings, residential infrastructure and reasonable access to central Ubud, while others are more rural.</p>
 <p>The following areas are worth considering when looking for a long-term rental.</p>
@@ -56,28 +56,28 @@ export const blogPosts: BlogPost[] = [
 <p>Lodtunduh is located south of central Ubud and has a mix of residential streets, traditional villages, gardens and rice field surroundings.</p>
 <p>The area offers a range of villa types, including properties with private swimming pools and open views.</p>
 <p>It can be a good option for tenants who want a quieter residential environment while maintaining access to Ubud's main facilities.</p>
-<p><a href="/properties/rent/ubud/lodtunduh">Browse villas in Lodtunduh</a> or read the <a href="/guides/ubud/lodtunduh-area-guide-ubud">Lodtunduh area guide</a></p>
+<p><a href="/properties/rent/ubud/lodtunduh">Browse villas in Lodtunduh</a></p>
 <h3>Mas</h3>
 <p>Mas is another area worth exploring, particularly for people looking for larger villas and green surroundings.</p>
 <p>The landscape includes residential developments, traditional village areas and agricultural land.</p>
 <p>Depending on the exact location, tenants can find properties with gardens, rice field views and relatively spacious layouts.</p>
-<p><a href="/properties/rent/ubud/mas">Browse villas in Mas</a> or read the <a href="/guides/ubud/mas-area-guide-ubud">Mas area guide</a></p>
+<p><a href="/properties/rent/ubud/mas">Browse villas in Mas</a></p>
 <h3>Penestanan</h3>
 <p>Penestanan is popular with international residents and people who enjoy having cafés, restaurants and creative spaces nearby.</p>
 <p>Although parts of the area are more developed, there are still properties located close to rice fields and green open spaces.</p>
 <p>It can be an interesting choice for people who want a balance between nature and a more active residential environment.</p>
-<p><a href="/properties/rent/ubud/penestanan">Browse villas in Penestanan</a> or read the <a href="/guides/ubud/penestanan-area-guide-ubud">Penestanan area guide</a></p>
+<p><a href="/properties/rent/ubud/penestanan">Browse villas in Penestanan</a></p>
 <h3>Sayan</h3>
 <p>Sayan is known for its green landscapes, river valleys and residential properties surrounded by tropical vegetation.</p>
 <p>Not every villa in Sayan has a rice field view. Some overlook jungle, gardens or the Ayung River valley instead.</p>
 <p>It is worth considering if the main priority is a natural setting rather than a specific type of landscape.</p>
-<p><a href="/properties/rent/ubud/sayan">Browse villas in Sayan</a> or read the <a href="/guides/ubud/sayan-area-guide-ubud">Sayan area guide</a></p>
+<p><a href="/properties/rent/ubud/sayan">Browse villas in Sayan</a></p>
 <h3>Tegallalang and Keliki</h3>
 <p>Further north of central Ubud, Tegallalang and Keliki offer a more rural atmosphere and larger areas of agricultural landscape.</p>
 <p>These locations may appeal to tenants who prioritise open views, privacy and a slower pace of life.</p>
 <p>However, daily trips to central Ubud can take longer, depending on the exact property location and traffic conditions.</p>
-<p><a href="/properties/rent/ubud/tegallalang">Browse villas in Tegallalang</a> or read the <a href="/guides/ubud/tegallalang-area-guide-ubud">Tegallalang area guide</a></p>
-<p><a href="/properties/rent/ubud/keliki">Browse villas in Keliki</a> or read the <a href="/guides/ubud/keliki-area-guide-ubud">Keliki area guide</a></p>
+<p><a href="/properties/rent/ubud/tegallalang">Browse villas in Tegallalang</a></p>
+<p><a href="/properties/rent/ubud/keliki">Browse villas in Keliki</a></p>
 <h2>How Much Does a Rice Field View Villa Cost to Rent in Ubud?</h2>
 <p>The rental price depends on several factors. A rice field view alone does not determine the value of a property.</p>
 <p>The most important considerations usually include:</p>
@@ -95,7 +95,7 @@ export const blogPosts: BlogPost[] = [
 <p>The difference between monthly and yearly rental prices can also be significant. Some owners offer more favourable terms for longer commitments, while others have fixed annual prices.</p>
 <p>For this reason, it is useful to compare properties with similar characteristics rather than looking only at the advertised monthly price.</p>
 <p><a href="/blog/how-much-does-it-cost-to-rent-a-villa-in-ubud">Learn more about villa rental costs in Ubud</a></p>
-<p><a href="/blog/monthly-vs-yearly-villa-rentals-in-bali">Compare monthly vs yearly rental terms</a></p>
+<p><a href="/blog/monthly-vs-yearly-villa-rentals-in-bali-2026">Compare monthly vs yearly rental terms</a></p>
 <p><a href="/properties/rent/ubud/1-bedroom">Browse 1-bedroom villas in Ubud</a></p>
 <p><a href="/properties/rent/ubud/2-bedroom">Browse 2-bedroom villas in Ubud</a></p>
 <p><a href="/properties/rent/ubud/3-bedroom">Browse 3-bedroom villas in Ubud</a></p>
@@ -200,7 +200,6 @@ export const blogPosts: BlogPost[] = [
 </table>
 <p>It is also a good idea to visit the villa in person before making a long-term commitment whenever possible.</p>
 <p>Photographs can show the best angle and lighting, but a viewing gives you a much better understanding of the surroundings.</p>
-<p><a href="/guides/ubud/what-to-inspect-during-a-villa-viewing-in-ubud">Read a detailed villa viewing checklist</a></p>
 <h2>Is a Rice Field View Villa Suitable for Long-Term Living?</h2>
 <p>For many people, yes.</p>
 <p>A villa overlooking rice fields can offer a comfortable balance between private living space and a natural environment.</p>
