@@ -31,7 +31,7 @@ export const blogPosts: BlogPost[] = [
 <p>Many Ubud villas are designed to connect indoor and outdoor spaces.</p>
 <p>A terrace overlooking the fields, a private swimming pool or an outdoor dining area can become an important part of everyday life.</p>
 <p>For long-term tenants, these features can be just as important as the number of bedrooms or the size of the interior.</p>
-<p><a href="/properties/rent/ubud">See available villas for rent in Ubud</a></p>
+<p><a href="/properties/rent/ubud/nature-view">See available villas for rent in Ubud</a></p>
 <h2>What Does a Rice Field View Actually Look Like?</h2>
 <p>Not all rice field views are the same. The term can describe several different types of properties.</p>
 <h3>Direct Views Over Open Rice Fields</h3>
@@ -48,7 +48,7 @@ export const blogPosts: BlogPost[] = [
 <p>For example, the swimming pool or terrace may face the fields, while the bedrooms overlook neighbouring houses or gardens.</p>
 <p>This is not necessarily a disadvantage, but it is important to understand exactly what you are renting.</p>
 <p>When viewing a property, check the view from the main living areas, bedrooms and outdoor spaces rather than judging it from one photograph.</p>
-<p><a href="/properties/rent/ubud">Explore nature-view villas in Ubud</a></p>
+<p><a href="/properties/rent/ubud/nature-view">Explore nature-view villas in Ubud</a></p>
 <h2>Best Areas Around Ubud for Rice Field View Villas</h2>
 <p>Rice fields are spread across many villages surrounding Ubud. Some locations offer a combination of green surroundings, residential infrastructure and reasonable access to central Ubud, while others are more rural.</p>
 <p>The following areas are worth considering when looking for a long-term rental.</p>
@@ -256,7 +256,7 @@ export const blogPosts: BlogPost[] = [
     introHighlight:
       "Rice field view villas offer a unique blend of natural beauty and practical living. Learn what to expect, where to find them, and what to check before renting long-term in Ubud.",
     ctaLabel: "Browse rice field view villas in Ubud →",
-    ctaUrl: "/properties/rent/ubud",
+    ctaUrl: "/properties/rent/ubud/nature-view",
   },
   {
     id: "blog-2026-07-27-best-areas-ubud-rent-villa",
