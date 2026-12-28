@@ -11,6 +11,6 @@ jobs:
     steps:
       - name: Ping Supabase REST API
         run: |
-          curl -fsS "https://supabase.co" \
+          curl -fsS "https://cxljdiyhyjenzbcuhzyb.supabase.co" \
             -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
             -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" > /dev/null
