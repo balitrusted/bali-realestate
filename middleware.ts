@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+﻿import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { getPropertyManualRedirect } from "@/lib/propertyRedirects";
 import { subAreaNames } from "@/types/areas";
@@ -67,6 +67,12 @@ async function hasValidAdminSession(token?: string): Promise<boolean> {
 
 export async function middleware(request: NextRequest) {
   const pathname = normalizePathname(request.nextUrl.pathname);
+
+  if (pathname.startsWith("/uploads/")) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/api/serve-image" + pathname.slice("/uploads".length);
+    return NextResponse.redirect(url, 302);
+  }
 
   if (pathname === "/admin" || pathname.startsWith("/admin/")) {
     const token = request.cookies.get("admin-auth")?.value;
@@ -168,5 +174,6 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/properties/:path*", "/admin", "/admin/:path*"],
+  matcher: ["/properties/:path*", "/admin", "/admin/:path*", "/uploads/:path*"],
 };
+
