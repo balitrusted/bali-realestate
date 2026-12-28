@@ -5,7 +5,7 @@ import { isValidAdminSession } from "@/lib/auth";
 import type { PropertyType } from "@/types/property";
 import { getPropertyImageSlug } from "@/lib/imageSeo";
 
-const R2_PUBLIC_URL = "https://cxljdiyhyjenzbcuhzyb.supabase.co";
+const R2_PUBLIC_URL = "https://" + "pub-e458f57e789f402690013152dd27059a" + ".r2.dev";
 
 interface R2BucketBinding {
   put(
