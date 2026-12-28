@@ -1,14 +1,20 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { isValidAdminSession } from "@/lib/auth";
-import { writeFile, mkdir } from "fs/promises";
-import { join } from "path";
-import { existsSync } from "fs";
-import { put } from "@vercel/blob";
 import type { PropertyType } from "@/types/property";
 import { getPropertyImageSlug } from "@/lib/imageSeo";
 
-// Check authentication
+const R2_PUBLIC_URL = "https://r2.dev";
+
+interface R2BucketBinding {
+  put(
+    key: string,
+    value: ArrayBuffer | Uint8Array | ReadableStream | string,
+    options?: { httpMetadata?: { contentType?: string } }
+  ): Promise<unknown>;
+}
+
 async function checkAuth() {
   const cookieStore = await cookies();
   return isValidAdminSession(cookieStore.get("admin-auth")?.value);
@@ -29,19 +35,17 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "No file provided" }, { status: 400 });
     }
 
-    // Validate file type
     if (!file.type.startsWith("image/")) {
       return NextResponse.json({ error: "File must be an image" }, { status: 400 });
     }
 
-    // Validate file size (max 10MB)
     if (file.size > 10 * 1024 * 1024) {
       return NextResponse.json({ error: "File size must be less than 10MB" }, { status: 400 });
     }
 
-    const extension = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/i, "") || "jpg";
+    const extension =
+      (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/i, "") || "jpg";
 
-    // Optional: SEO filename from property context (from property edit form)
     const villaNumber = formData.get("villaNumber") as string | null;
     const bedrooms = formData.get("bedrooms");
     const mainArea = formData.get("mainArea") as string | null;
@@ -49,7 +53,6 @@ export async function POST(request: Request) {
     const typesStr = formData.get("types") as string | null;
     const imageIndexStr = formData.get("imageIndex") as string | null;
 
-    // Determine filename
     let filename: string;
     if (
       villaNumber != null &&
@@ -80,43 +83,24 @@ export async function POST(request: Request) {
       filename = `${timestamp}-${randomStr}.${extension}`;
     }
 
-    const buffer = Buffer.from(await file.arrayBuffer());
+    const key = `properties/${filename}`;
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const { env } = await getCloudflareContext({ async: true });
+    const bucket = (env as { MEDIA_BUCKET?: R2BucketBinding }).MEDIA_BUCKET;
 
-    // Use Vercel Blob in production, local filesystem in development
-    const useBlob = !!process.env.BLOB_READ_WRITE_TOKEN;
-
-    let publicUrl: string;
-    if (useBlob) {
-      // Upload to Vercel Blob Storage (addRandomSuffix: false for predictable URLs)
-      const blob = await put(`properties/${filename}`, buffer, {
-        access: "public",
-        contentType: file.type,
-        addRandomSuffix: false,
-      });
-      publicUrl = blob.url;
-    } else {
-      // Local filesystem (development only; on Vercel we use Blob above)
-      const uploadsDir = join(process.cwd(), "public", "uploads", "properties");
-      if (!existsSync(uploadsDir)) {
-        await mkdir(uploadsDir, { recursive: true });
-      }
-      let filepath = join(uploadsDir, filename);
-      if (existsSync(filepath)) {
-        const suffix = Date.now().toString(36).slice(-4);
-        filename = filename.replace(`.${extension}`, `-${suffix}.${extension}`);
-        filepath = join(uploadsDir, filename);
-      }
-      await writeFile(filepath, buffer);
-      publicUrl = `/uploads/properties/${filename}`;
+    if (!bucket) {
+      return NextResponse.json({ error: "MEDIA_BUCKET binding is missing" }, { status: 500 });
     }
 
+    await bucket.put(key, bytes, {
+      httpMetadata: { contentType: file.type },
+    });
+
+    const publicUrl = `${R2_PUBLIC_URL}/${key}`;
     return NextResponse.json({ url: publicUrl, filename });
   } catch (error) {
     console.error("Error uploading file:", error);
     const message = error instanceof Error ? error.message : "Failed to upload file";
-    return NextResponse.json(
-      { error: message },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }
