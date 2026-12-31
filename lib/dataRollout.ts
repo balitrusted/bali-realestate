@@ -3,8 +3,8 @@ export type RolloutMode = "blob" | "dual-write" | "supabase";
 function normalizeMode(value: string | undefined): RolloutMode {
   const mode = value?.trim().toLowerCase();
   if (mode === "dual-write") return "dual-write";
-  if (mode === "supabase") return "supabase";
-  return "blob";
+  if (mode === "blob") return "blob";
+  return "supabase";
 }
 
 export function getSearchQueryLogsRolloutMode(): RolloutMode {
