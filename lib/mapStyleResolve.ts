@@ -22,15 +22,27 @@ const OSM_DARK_RASTER_STYLE: StyleSpecification = {
   glyphs: "https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf",
   projection: { type: "mercator" },
   sources: {
-    carto: {
+    osmDark: {
       type: "raster",
-      tiles: ["https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png"],
+      tiles: ["https://a.tile.openstreetmap.org/{z}/{x}/{y}.png"],
       tileSize: 256,
-      attribution: "&copy; OpenStreetMap contributors &copy; CARTO",
+      attribution: "&copy; OpenStreetMap contributors",
       maxzoom: 19,
     },
   },
-  layers: [{ id: "carto-dark", type: "raster", source: "carto" }],
+  layers: [
+    {
+      id: "osm-dark",
+      type: "raster",
+      source: "osmDark",
+      paint: {
+        "raster-brightness-max": 0.48,
+        "raster-brightness-min": 0.05,
+        "raster-saturation": -0.65,
+        "raster-contrast": 0.15,
+      },
+    },
+  ],
 };
 
 export type MapTilerStyleVariant = "streets" | "outdoor" | "satellite" | "dark";
