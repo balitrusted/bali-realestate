@@ -102,7 +102,7 @@ async function getResolvedSupabaseClient() {
     try {
       const { getCloudflareContext } = await import("@opennextjs/cloudflare");
       const cf = await getCloudflareContext({ async: true });
-      const env = (cf as { env?: Record<string, unknown> })?.env;
+      const env = (cf as unknown as { env?: Record<string, unknown> })?.env;
       if (!url && typeof env?.SUPABASE_URL === "string") url = env.SUPABASE_URL.trim();
       if (!key && typeof env?.SUPABASE_SERVICE_ROLE_KEY === "string") key = env.SUPABASE_SERVICE_ROLE_KEY.trim();
     } catch {
