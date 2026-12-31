@@ -514,7 +514,7 @@ export async function POST(request: Request) {
     }
     console.error("Error creating property:", error);
     return apiJson(
-      { error: "Failed to create property" },
+      { error: error instanceof Error ? "Failed to create property: " + error.message : "Failed to create property" },
       { status: 500 }
     );
   }
