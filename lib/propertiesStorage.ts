@@ -95,11 +95,32 @@ async function readPropertiesFromBlob(): Promise<Property[] | null> {
   }
 }
 
-async function readPropertiesFromSupabase(): Promise<Property[] | null> {
-  if (!isSupabaseConfigured()) {
-    throw new Error("Supabase not configured in env (URL=" + Boolean(process.env.SUPABASE_URL) + ", KEY=" + Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY) + ", MODE=" + String(process.env.PROPERTIES_ROLLOUT_MODE) + ")");
+async function getResolvedSupabaseClient() {
+  let url = process.env.SUPABASE_URL?.trim();
+  let key = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
+  if (!url || !key) {
+    try {
+      const { getCloudflareContext } = await import("@opennextjs/cloudflare");
+      const cf = await getCloudflareContext({ async: true });
+      const env = (cf as { env?: Record<string, unknown> })?.env;
+      if (!url && typeof env?.SUPABASE_URL === "string") url = env.SUPABASE_URL.trim();
+      if (!key && typeof env?.SUPABASE_SERVICE_ROLE_KEY === "string") key = env.SUPABASE_SERVICE_ROLE_KEY.trim();
+    } catch {
+      // ignore outside Cloudflare runtime
+    }
   }
-  const supabase = getSupabaseServerClient();
+  if (!url || !key) {
+    throw new Error("Supabase env missing (URL=" + Boolean(url) + ", KEY=" + Boolean(key) + ")");
+  }
+  const cleanUrl = url.replace(/\/rest\/v1\/?$/i, "").replace(/\/$/, "");
+  const { createClient } = await import("@supabase/supabase-js");
+  return createClient(cleanUrl, key, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+}
+
+async function readPropertiesFromSupabase(): Promise<Property[] | null> {
+  const supabase = await getResolvedSupabaseClient();
   const { data, error } = await supabase
     .from("properties_catalog")
     .select("payload")
@@ -201,11 +222,8 @@ async function persistPropertyListToBlobOrDisk(properties: Property[]): Promise<
 }
 
 async function persistPropertyListToSupabase(properties: Property[]): Promise<void> {
-  if (!isSupabaseConfigured()) {
-    throw new Error("[propertiesStorage] Supabase is not configured");
-  }
   const normalized = normalizePropertyListForPersistence(properties);
-  const supabase = getSupabaseServerClient();
+  const supabase = await getResolvedSupabaseClient();
   const { error } = await supabase.from("properties_catalog").upsert(
     {
       id: PROPERTIES_CATALOG_SUPABASE_ID,
