@@ -96,25 +96,23 @@ async function readPropertiesFromBlob(): Promise<Property[] | null> {
 }
 
 async function readPropertiesFromSupabase(): Promise<Property[] | null> {
-  if (!isSupabaseConfigured()) return null;
-  try {
-    const supabase = getSupabaseServerClient();
-    const { data, error } = await supabase
-      .from("properties_catalog")
-      .select("payload")
-      .eq("id", PROPERTIES_CATALOG_SUPABASE_ID)
-      .maybeSingle();
-    if (error) {
-      console.error("[propertiesStorage] supabase read failed:", error.message);
-      return null;
-    }
-    const payload = data?.payload;
-    if (!Array.isArray(payload)) return null;
-    return withNormalizedCatalogFeatures(payload as Property[]);
-  } catch (e) {
-    console.error("[propertiesStorage] supabase read exception:", e);
-    return null;
+  if (!isSupabaseConfigured()) {
+    throw new Error("Supabase not configured in env (URL=" + Boolean(process.env.SUPABASE_URL) + ", KEY=" + Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY) + ", MODE=" + String(process.env.PROPERTIES_ROLLOUT_MODE) + ")");
   }
+  const supabase = getSupabaseServerClient();
+  const { data, error } = await supabase
+    .from("properties_catalog")
+    .select("payload")
+    .eq("id", PROPERTIES_CATALOG_SUPABASE_ID)
+    .maybeSingle();
+  if (error) {
+    throw new Error("Supabase read failed: " + error.message);
+  }
+  const payload = data?.payload;
+  if (!Array.isArray(payload)) {
+    throw new Error("Supabase payload is not an array for id=" + PROPERTIES_CATALOG_SUPABASE_ID);
+  }
+  return withNormalizedCatalogFeatures(payload as Property[]);
 }
 
 /** Full property list (all archived states). Source of truth: Blob on Vercel when enabled, else data/properties.ts. */
